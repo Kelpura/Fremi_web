@@ -111,32 +111,30 @@ p, span, a, li {
   line-height: 1.65;
 }
 
-/* ── Stat chips — desktop fixed / mobile inline ────────────── */
-/* Desktop: flex column fixed top-right */
 .stat-chips-desktop { display: flex; }
-/* Mobile: hidden until breakpoint flips it */
+
 .stat-chips-mobile  { display: none; }
 
-/* ── Mobile hero tweaks (≤768px) ───────────────────────────── */
+
 @media (max-width: 768px) {
   /* Full tint overlay so text reads over bg photo */
   .mobile-overlay {
     display: block !important;
   }
-  /* Swap chips: hide fixed desktop one, show inline mobile one */
+
   .stat-chips-desktop { display: none !important; }
   .stat-chips-mobile  { display: flex !important; }
-  /* Hide nobg on phones — bg alone is cleaner */
+
   .hero-nobg-img {
     display: none !important;
   }
 }
 
+
 /* ── Tablet (769–1024px): show nobg, keep chips fixed ──────── */
 @media (min-width: 769px) and (max-width: 1024px) {
   .hero-nobg-img {
     display: block !important;
-    width: 55% !important;
   }
 }
 
