@@ -1,0 +1,964 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,700&display=swap');
+
+/* ============================================================
+   FREMI — Main Stylesheet
+   Sections:
+   1. Tailwind Base
+   2. CSS Custom Properties (Light / Dark Theme)
+   3. Global Base Styles
+   4. Typography & Font Import
+   5. Navbar Styles
+   6. Hero Section
+   7. Services Section
+   8. About Section
+   9. Contact Section
+   10. Footer
+   11. Animations & Keyframes
+   12. Utility / Shared
+   ============================================================ */
+
+/* ── 1. Tailwind Base ──────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── 2. CSS Custom Properties ──────────────────────────────── */
+:root {
+  /* Brand Accent */
+  --accent:        #E8A020;
+  --accent-light:  #F5C15E;
+  --accent-dark:   #C4820F;
+
+  /* Light Mode */
+  --bg-primary:    #F5F3EE;
+  --bg-secondary:  #EDEAE3;
+  --bg-card:       #FFFFFF;
+  --bg-overlay:    rgba(245, 243, 238, 0.85);
+
+  --text-primary:  #1A1714;
+  --text-secondary:#4A4540;
+  --text-muted:    #847D75;
+
+  --border:        rgba(26, 23, 20, 0.12);
+  --border-strong: rgba(26, 23, 20, 0.25);
+
+  --shadow-sm:     0 2px 8px rgba(26,23,20,0.08);
+  --shadow-md:     0 8px 32px rgba(26,23,20,0.12);
+  --shadow-lg:     0 24px 64px rgba(26,23,20,0.16);
+  --shadow-accent: 0 8px 32px rgba(232, 160, 32, 0.25);
+
+  --navbar-blur:   blur(20px);
+}
+
+.dark {
+  /* Dark Mode */
+  --bg-primary:    #0E0D0B;
+  --bg-secondary:  #161410;
+  --bg-card:       #1C1A16;
+  --bg-overlay:    rgba(14, 13, 11, 0.88);
+
+  --text-primary:  #F0EDE6;
+  --text-secondary:#C5BFB4;
+  --text-muted:    #7A7268;
+
+  --border:        rgba(240, 237, 230, 0.08);
+  --border-strong: rgba(240, 237, 230, 0.18);
+
+  --shadow-sm:     0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md:     0 8px 32px rgba(0,0,0,0.4);
+  --shadow-lg:     0 24px 64px rgba(0,0,0,0.5);
+  --shadow-accent: 0 8px 32px rgba(232, 160, 32, 0.20);
+}
+
+/* ── 3. Global Base Styles ─────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Sora', sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ── 4. Typography & Font Import ───────────────────────────── */
+/* Import in index.html or via @import */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Barlow+Condensed:ital,wght@0,500;0,700;0,800;1,700&display=swap');
+
+h1, h2, h3, h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+p, span, a, li {
+  font-family: 'Sora', sans-serif;
+  line-height: 1.65;
+}
+
+/* ── Stat chips — desktop fixed / mobile inline ────────────── */
+/* Desktop: flex column fixed top-right */
+.stat-chips-desktop { display: flex; }
+/* Mobile: hidden until breakpoint flips it */
+.stat-chips-mobile  { display: none; }
+
+/* ── Mobile hero tweaks (≤768px) ───────────────────────────── */
+@media (max-width: 768px) {
+  /* Full tint overlay so text reads over bg photo */
+  .mobile-overlay {
+    display: block !important;
+  }
+  /* Swap chips: hide fixed desktop one, show inline mobile one */
+  .stat-chips-desktop { display: none !important; }
+  .stat-chips-mobile  { display: flex !important; }
+  /* Hide nobg on phones — bg alone is cleaner */
+  .hero-nobg-img {
+    display: none !important;
+  }
+}
+
+/* ── Tablet (769–1024px): show nobg, keep chips fixed ──────── */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-nobg-img {
+    display: block !important;
+    width: 55% !important;
+  }
+}
+
+/* ── Drawer / overlap effect ───────────────────────────────── */
+
+#services,
+#about,
+#contact,
+footer.footer {
+  position: relative;
+  z-index:  1;
+  background: var(--bg-secondary);
+}
+#about  { background: var(--bg-primary);  
+    position:    relative;
+    z-index:     1;
+    isolation:   isolate;
+}
+#contact { background: var(--bg-secondary); }
+
+/* ── 5. Navbar Styles ──────────────────────────────────────── */
+.navbar {
+  backdrop-filter: var(--navbar-blur);
+  -webkit-backdrop-filter: var(--navbar-blur);
+  background: var(--bg-overlay);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.nav-link {
+  position: relative;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Mobile menu */
+.mobile-menu {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  animation: slideDown 0.3s ease forwards;
+}
+
+/* ── 6. Hero Section ───────────────────────────────────────── */
+.hero-section {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hero-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, transparent 0%, var(--bg-primary) 100%);
+  pointer-events: none;
+}
+
+.hero-accent-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(232,160,32,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: floatGlow 8s ease-in-out infinite;
+}
+
+.hero-tagline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(232, 160, 32, 0.08);
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+
+.hero-title-main {
+  font-size: clamp(3.5rem, 9vw, 9rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  line-height: 0.92;
+  animation: fadeInUp 0.7s ease 0.4s both;
+}
+
+.hero-title-accent {
+  color: var(--accent);
+  display: block;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+  color: var(--text-secondary);
+  max-width: 520px;
+  font-weight: 400;
+  animation: fadeInUp 0.7s ease 0.6s both;
+}
+
+.hero-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-accent);
+  animation: fadeInUp 0.7s ease 0.8s both;
+}
+
+.hero-cta-btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(232,160,32,0.4);
+}
+
+.hero-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.7s ease 0.9s both;
+}
+
+.hero-cta-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: fadeIn 1s ease 1.5s both;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+/* ── 7. Services Section ───────────────────────────────────── */
+.services-section {
+  position: relative;
+  padding: 120px 0;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+/* Service Card */
+.service-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.service-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+  transform: translateY(-6px);
+}
+
+.service-card-image-wrap {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.service-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.service-card:hover .service-card-img {
+  transform: scale(1.06);
+}
+
+/* Subject highlight overlay */
+.service-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(14, 13, 11, 0.85) 0%,
+    rgba(14, 13, 11, 0.3) 50%,
+    transparent 100%
+  );
+  transition: opacity 0.4s ease;
+}
+
+/* Floating animation on card image icon */
+.service-float-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 72px;
+  background: rgba(232, 160, 32, 0.15);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  animation: floatIcon 3s ease-in-out infinite;
+  transition: all 0.4s ease;
+}
+
+.service-card:hover .service-float-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translate(-50%, -50%) scale(1.1);
+  animation: none;
+}
+
+.service-card-body {
+  padding: 24px 28px 28px;
+}
+
+.service-card-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.service-card:hover .service-card-title {
+  color: var(--accent);
+}
+
+.service-card-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.4s ease;
+}
+
+/* Expanded state (modal / click) */
+.service-card.expanded .service-card-desc {
+  max-height: 300px;
+  opacity: 1;
+  margin-top: 8px;
+}
+
+/* Service expand modal */
+.service-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 130px 24px 24px;
+  overflow-y: auto;
+  animation: fadeIn 0.25s ease;
+}
+
+.service-modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  max-width: 640px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: scaleIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+}
+
+.service-modal-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.service-modal-body {
+  padding: 36px;
+}
+
+/* ── 8. About Section ──────────────────────────────────────── */
+.about-section {
+  position: relative;
+  padding: 120px 0;
+  background: var(--bg-primary);
+  overflow: hidden;
+  z-index: 1;
+  isolation: isolate;
+}
+
+.about-card {
+  position: relative;
+  padding: 36px 32px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--accent);
+  border-radius: 4px 0 0 4px;
+  transition: height 0.4s ease;
+}
+
+.about-card:hover::before {
+  height: 100%;
+}
+
+.about-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.about-icon-wrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: rgba(232, 160, 32, 0.1);
+  border: 1px solid rgba(232, 160, 32, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  transition: all 0.4s ease;
+}
+
+.about-card:hover .about-icon-wrap {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: rotate(5deg) scale(1.05);
+}
+
+.about-card:hover .about-icon-wrap svg {
+  color: #fff;
+}
+
+/* ── 9. Contact Section ────────────────────────────────────── */
+.contact-section {
+  position: relative;
+  padding: 120px 0;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.map-container {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  height: 100%;
+  min-height: 500px;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(20%);
+  transition: filter 0.3s ease;
+}
+
+.dark .map-container iframe {
+  filter: grayscale(30%) invert(90%) hue-rotate(180deg);
+}
+
+/* Contact Form */
+.contact-form-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px 40px;
+  box-shadow: var(--shadow-md);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  outline: none;
+  resize: vertical;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232, 160, 32, 0.15);
+  background: var(--bg-card);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.form-submit-btn:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 48px rgba(232,160,32,0.4);
+}
+
+.form-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Contact info items */
+.contact-info-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-info-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(232, 160, 32, 0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+/* ── 10. Footer ────────────────────────────────────────────── */
+.footer {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border);
+  padding: 64px 0 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-logo-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.footer-logo-text span {
+  color: var(--accent);
+}
+
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 40px 0 28px;
+}
+
+.footer-link {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent);
+}
+
+.footer-bg-text {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(80px, 15vw, 180px);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--border);
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+/* ── 11. Animations & Keyframes ────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+  50%       { transform: translate(-50%, -50%) translateY(-10px); }
+}
+
+@keyframes floatGlow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-30px) scale(1.05); }
+}
+
+@keyframes scrollLine {
+  0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  50%  { opacity: 1; transform: scaleY(1); transform-origin: top; }
+  100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.85); opacity: 0.7; }
+  70%  { transform: scale(1.2);  opacity: 0; }
+  100% { transform: scale(1.2);  opacity: 0; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Hero no-bg subject idle float */
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0px);    }
+  40%       { transform: translateY(-10px);  }
+  70%       { transform: translateY(-5px);   }
+}
+
+/* Scroll reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── 12. Utility / Shared ──────────────────────────────────── */
+.accent-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+.accent-line {
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-top: 16px;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), var(--accent-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+}
+
+.theme-toggle-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark .theme-toggle-knob {
+  transform: translateX(22px);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 3px;
+}
+
+/* Mobile responsive tweaks */
+@media (max-width: 768px) {
+  .hero-title-main {
+    font-size: clamp(2.8rem, 12vw, 5rem);
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .contact-form-wrap {
+    padding: 32px 24px;
+  }
+
+  .service-modal-body {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-cta-btn,
+  .hero-cta-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
