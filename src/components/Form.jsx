@@ -41,7 +41,6 @@ export default function Form() {
 
     try {
       // ── EmailJS Integration ──
-      // Uncomment and configure once you have EmailJS set up:
       //
       // import emailjs from '@emailjs/browser';
       // await emailjs.sendForm(

@@ -186,12 +186,6 @@ export default function About() {
                 med svært høy standard. Materialer som anvendes er av høy kvalitet 
                 fra kjente vareleverandører. Vår styrke er er tillit og fokus på
                 beste løsninger samt alltid topp kvalitet.
-
-
-                Fremi performs excavation and contracting services in the private and commercial 
-                market in <strong style={{ color: "var(--text-primary)" }}>Møre og Romsdal</strong> and 
-                the surrounding area. Just contact us about areas of work — we are very flexible, 
-                and we tailor solutions that are adapted to our customers.
               </p>
               
               <p
