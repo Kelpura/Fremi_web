@@ -142,7 +142,7 @@ function ServiceImagePlaceholder({ label, color }) {
         className="relative z-10 text-xs tracking-widest"
         style={{ color, opacity: 0.4 }}
       >
-        [ Photo Coming Soon ]
+        {/* [ Photo Coming Soon ] */}
       </span>
     </div>
   );
@@ -274,7 +274,7 @@ function ServiceCard({ service, index, onExpand }) {
   );
 }
 
-// ── Modal ──
+//  Modal 
 function ServiceModal({ service, onClose }) {
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -381,7 +381,7 @@ function ServiceModal({ service, onClose }) {
   );
 }
 
-// ── Main Section ──
+//  Main Service Section 
 export default function Services() {
   const [selectedService, setSelectedService] = useState(null);
   const headingRef = useReveal();

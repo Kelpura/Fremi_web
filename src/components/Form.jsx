@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 
-// ── Icons ──
+//  Icons 
 const SendIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <line x1="22" y1="2" x2="11" y2="13"/>
@@ -40,7 +40,7 @@ export default function Form() {
     setStatus("sending");
 
     try {
-      // ── EmailJS Integration ──
+      //  EmailJS Integration ((Can be used if EmailJS is done in setup))
       //
       // import emailjs from '@emailjs/browser';
       // await emailjs.sendForm(
@@ -50,7 +50,7 @@ export default function Form() {
       //   'YOUR_PUBLIC_KEY'
       // );
 
-      // Simulated delay for demo
+      // Submission delay
       await new Promise((res) => setTimeout(res, 1800));
 
       setStatus("success");

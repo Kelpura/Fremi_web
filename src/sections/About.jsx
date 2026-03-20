@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-// ── Reveal hook ──
+//  Reveal hook 
 function useReveal() {
   const ref = useRef(null);
   useEffect(() => {
@@ -16,7 +16,7 @@ function useReveal() {
   return ref;
 }
 
-// ── Offering Data ──
+//  Offering Data 
 const OFFERINGS = [
   {
     id: 1,
@@ -66,7 +66,7 @@ const OFFERINGS = [
   },
 ];
 
-// ── Offering Card ──
+//  Offering Card 
 function OfferingCard({ item, index }) {
   const ref = useReveal();
 
@@ -121,7 +121,7 @@ function OfferingCard({ item, index }) {
   );
 }
 
-// ── Main Section ──
+//  Main Section 
 export default function About() {
   const headingRef = useReveal();
   const textRef    = useReveal();
@@ -254,7 +254,7 @@ export default function About() {
                     letterSpacing: "-0.04em",
                   }}
                 >
-                  EST.<br />2010
+                  {/* EST.<br />2010 */}
                 </div>
 
                 <div className="mt-auto">
@@ -271,7 +271,7 @@ export default function About() {
                     className="text-sm font-medium mb-1"
                     style={{ color: "var(--text-muted)" }}
                   >
-                    Founder & Machine Contractor
+                    Gründer & Maskinentreprenør
                   </div>
                   <div
                     className="text-xs tracking-widest uppercase"

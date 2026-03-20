@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 
+//Nav Data for Scroll to Components
 const NAV_LINKS = [
   { label: "FORSIDE",     href: "hero" },
   { label: "TJENESTER", href: "services" },
@@ -7,7 +8,8 @@ const NAV_LINKS = [
   { label: "KONTAKT",  href: "contact" },
 ];
 
-// ── Sun Icon ──
+//Dark Mode Icons
+//  Sun Icon 
 const SunIcon = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
     <circle cx="12" cy="12" r="5"/>
@@ -24,14 +26,14 @@ const SunIcon = () => (
   </svg>
 );
 
-// ── Moon Icon ──
+//  Moon Icon 
 const MoonIcon = () => (
   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
   </svg>
 );
 
-// ── Menu Icon ──
+//  Menu Icon 
 const MenuIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
     <line x1="3" y1="6"  x2="21" y2="6"/>
@@ -40,7 +42,7 @@ const MenuIcon = () => (
   </svg>
 );
 
-// ── Close Icon ──
+//  Close Icon 
 const CloseIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
     <line x1="18" y1="6"  x2="6"  y2="18"/>
@@ -53,7 +55,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
   const [activeSection, setActiveSection] = useState("hero");
   const [menuOpen,    setMenuOpen]    = useState(false);
 
-
+// Navigation Scroll
   const handleScroll = useCallback(() => {
     setScrolled(window.scrollY > 40);
 
@@ -72,7 +74,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
-
+// Scroll to component
 const scrollTo = (id) => {
     setMenuOpen(false);
     if (id === "hero") {
@@ -93,14 +95,14 @@ const scrollTo = (id) => {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex items-center justify-between h-16 lg:h-20" style={{ gap: "8px", overflow: "hidden" }}>
 
-          {/* ── Logo ── */}
+          {/*  Logo  */}
           <button
             onClick={() => scrollTo("hero")}
             className="flex items-center gap-3 group"
             style={{flexShrink:0}}
             aria-label="Fremi Home"
           >
-            {/* Placeholder logo — replace with SVG/img later */}
+            {/* Placeholder logo, this can be replaced with an svg logo later */}
             <div
               className="w-8 h-8 rounded-sm flex items-center justify-center text-white font-black text-sm"
               style={{ background: "var(--accent)" }}
@@ -119,7 +121,7 @@ const scrollTo = (id) => {
             </span>
           </button>
 
-          {/* ── Desktop Nav Links ── */}
+          {/*  Desktop Nav Links  */}
           <div className="hidden md:flex items-center gap-8">
             {NAV_LINKS.map((link) => (
               <button
@@ -132,8 +134,9 @@ const scrollTo = (id) => {
             ))}
           </div>
 
-          {/* ── Right Controls ── */}
+          {/*  Right Controls  */}
         <div className="flex items-center gap-2" style={{ minWidth: 0, flexShrink: 1, overflow: "hidden" }}>
+
             {/* Theme Toggle */}
             <button
               onClick={() => setDarkMode(!darkMode)}
@@ -154,14 +157,14 @@ const scrollTo = (id) => {
                     padding: "8px 14px",
                     fontSize: "clamp(0.6rem, 1.5vw, 0.72rem)",
                     whiteSpace: "nowrap",
-                    flexShrink: 1,        /* ← lets it compress */
-                    minWidth: 0,          /* ← allows shrinking below content size */
+                    flexShrink: 1,        
+                    minWidth: 0,         
                 }}
                 >
                 Få et tilbud
                 </button>
 
-            {/* Hamburger (mobile) */}
+            {/* Hamburger menu for (mobile) */}
             <button
               className="md:hidden p-2 rounded-md"
               style={{ color: "var(--text-primary)" }}
@@ -173,7 +176,7 @@ const scrollTo = (id) => {
           </div>
         </div>
 
-        {/* ── Mobile Menu ── */}
+        {/*  Mobile Menu  */}
         {menuOpen && (
           <div className="mobile-menu md:hidden py-4">
             {NAV_LINKS.map((link) => (
@@ -193,7 +196,7 @@ const scrollTo = (id) => {
                 className="hero-cta-btn w-full justify-center"
                 style={{ flexShrink: 0 }}
               >
-                Get a Quote
+                Få et tilbud
               </button>
             </div>
           </div>

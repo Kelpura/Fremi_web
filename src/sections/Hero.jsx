@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 
-// ── Slide data ────────────────────────────────────────────────────────────────
+// Slides Data 
 const SLIDES = [
   {
     id:         0,
@@ -20,7 +20,7 @@ const SLIDES = [
   },
 ];
 
-// ── Icons ─────────────────────────────────────────────────────────────────────
+//  Icons 
 const ArrowIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
     stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -36,9 +36,10 @@ const GridIcon = () => (
   </svg>
 );
 
+// For Stastics and Metric of the Business (example 100+ Projects Completed, 50+ Happy Clients, etc.)
 const STAT_DATA = [
-  // { number: "15+",  label: "År med erfaring" },
-  // { number: "100%", label: "Kvalitetsgaranti" },
+  // { number: "",  label: "" },
+  // { number: "", label: "" },
 ];
 
 function StatChip({ number, label, index }) {
@@ -60,15 +61,7 @@ function StatChip({ number, label, index }) {
   );
 }
 
-// ════════════════════════════════════════════════════════════════════════════
-// SLIDE LAYER — bg + nobg in one shared container
-//
-// Both images use IDENTICAL positioning (inset:0, w:100%, h:100%,
-// objectFit:cover, objectPosition:center top) so they are always
-// 1:1 aligned — zoom, viewport, and browser don't matter.
-//
-// Hover: bg blurs, nobg pops. Dark mode: golden headlight glow on nobg.
-// ════════════════════════════════════════════════════════════════════════════
+
 function SlideLayer({ slide, active, hovered, darkMode }) {
   return (
     <div
@@ -80,7 +73,7 @@ function SlideLayer({ slide, active, hovered, darkMode }) {
         zIndex:     0,
       }}
     >
-      {/* ── BG image ── */}
+      {/*  BG image (background that is to be blurred after hover) */}
       <img
         src={slide.bg}
         alt=""
@@ -102,13 +95,7 @@ function SlideLayer({ slide, active, hovered, darkMode }) {
           pointerEvents: "none",
         }}
       />
-
-      {/* ── NOBG image — EXACT same objectFit + objectPosition as bg ──
-          This is the key to zoom-proof alignment:
-          Both images map to identical pixel coordinates because they share
-          the same container size, objectFit, and objectPosition.
-          The nobg is just the bg with the background removed.
-      ── */}
+      {/* ── Nobg image (the "subject") ── */}
       <img
         src={slide.nobg}
         alt=""
@@ -118,20 +105,18 @@ function SlideLayer({ slide, active, hovered, darkMode }) {
           inset:          0,
           width:          "100%",
           height:         "100%",
-          objectFit:      "cover",        // ← must match bg exactly
-          objectPosition: "center top",   // ← must match bg exactly
+          objectFit:      "cover",        
+          objectPosition: "center top",   
           display:        "block",
           zIndex:         2,
           // Idle float animation
           animation:  hovered ? "none" : "heroFloat 5s ease-in-out infinite",
-          // On hover: pop up slightly
+          // On hover: pop up animation
           transform:  hovered ? "translateY(-14px) scale(1.03)" : "translateY(0px) scale(1)",
           transition: "transform 0.5s cubic-bezier(0.34,1.56,0.64,1), filter 0.5s ease",
           userSelect: "none",
           pointerEvents: "none",
-          // Dark mode: golden headlight glow
-          // Hover: sharp pop shadow
-          // Idle: soft ground shadow
+         
           filter: darkMode
             ? "drop-shadow(0 0 22px rgba(255,210,50,0.75)) drop-shadow(0 0 60px rgba(255,160,20,0.40)) brightness(1.08)"
             : hovered
@@ -143,9 +128,9 @@ function SlideLayer({ slide, active, hovered, darkMode }) {
   );
 }
 
-// ════════════════════════════════════════════════════════════════════════════
+
 // HERO SECTION
-// ════════════════════════════════════════════════════════════════════════════
+
 export default function Hero({ darkMode }) {
   const [current,  setCurrent]  = useState(0);
   const [hovered,  setHovered]  = useState(false);
@@ -186,11 +171,6 @@ export default function Hero({ darkMode }) {
         }}
       >
 
-        {/* ═══════════════════════════════════════════════════════════════════
-            LAYER 1 — Slide layers (bg + nobg as one unit per slide)
-            Hover is detected here at the section level so the whole
-            image area responds — not just part of it.
-        ═══════════════════════════════════════════════════════════════════ */}
         <div
           style={{ position: "absolute", inset: 0, zIndex: 0 }}
           onMouseEnter={() => setHovered(true)}
@@ -207,10 +187,6 @@ export default function Hero({ darkMode }) {
           ))}
         </div>
 
-        {/* ═══════════════════════════════════════════════════════════════════
-            LAYER 2 — Directional gradient overlay
-            Left side opaque (text readable), right side transparent (photo shows)
-        ═══════════════════════════════════════════════════════════════════ */}
         <div
           aria-hidden="true"
           style={{
@@ -239,9 +215,7 @@ export default function Hero({ darkMode }) {
           }}
         />
 
-        {/* ═══════════════════════════════════════════════════════════════════
-            LAYER 3 — Dark-mode warm headlight ambient glow
-        ═══════════════════════════════════════════════════════════════════ */}
+
         {darkMode && (
           <div
             aria-hidden="true"
@@ -259,14 +233,11 @@ export default function Hero({ darkMode }) {
           />
         )}
 
-        {/* ═══════════════════════════════════════════════════════════════════
-            LAYER 4 — Subtle grid pattern
-        ═══════════════════════════════════════════════════════════════════ */}
+        {/* Subtle grid pattern*/}
         <div className="hero-bg-pattern" style={{ zIndex: 3, opacity: 0.25, pointerEvents: "none" }} />
 
-        {/* ═══════════════════════════════════════════════════════════════════
-            LAYER 5 — Desktop stat chips (fixed top-right)
-        ═══════════════════════════════════════════════════════════════════ */}
+        {/* For the Stat Chips */}
+
         <div
           className="stat-chips-desktop"
           style={{
@@ -287,9 +258,7 @@ export default function Hero({ darkMode }) {
           ))}
         </div>
 
-        {/* ═══════════════════════════════════════════════════════════════════
-            LAYER 6 — Text content + parallax
-        ═══════════════════════════════════════════════════════════════════ */}
+
         <div
           className="relative w-full max-w-7xl mx-auto px-6 lg:px-12"
           style={{
@@ -299,14 +268,14 @@ export default function Hero({ darkMode }) {
             transform:     `translateY(-${parallaxOffset}px)`,
             opacity:       contentOpacity,
             transition:    "none",
-            pointerEvents: "none", // let hover pass through to the image layer
+            pointerEvents: "none", 
           }}
         >
           <div
             style={{
               maxWidth:      "clamp(280px, 50%, 580px)",
               animation:     "fadeInUp 0.6s ease 0.1s both",
-              pointerEvents: "auto", // re-enable for buttons
+              pointerEvents: "auto", 
             }}
           >
             {/* Badge */}

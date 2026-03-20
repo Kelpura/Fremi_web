@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import Form from "../components/Form";
 
-// ── Reveal hook ──
+//  Reveal hook 
 function useReveal() {
   const ref = useRef(null);
   useEffect(() => {
@@ -17,7 +17,7 @@ function useReveal() {
   return ref;
 }
 
-// ── Contact Info Items ──
+//  Contact Info Items 
 const INFO = [
   {
     label: "Address",
